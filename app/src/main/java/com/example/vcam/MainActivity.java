@@ -23,7 +23,6 @@ import java.io.InputStream;
 import java.util.Locale;
 
 public class MainActivity extends Activity {
-    private static final int REQ_COMMON = 1001;
     private static final int REQ_FRONT = 1002;
     private static final int REQ_BACK = 1003;
 
@@ -34,33 +33,27 @@ public class MainActivity extends Activity {
     private Switch force_private_dir;
     private Switch disable_toast_switch;
 
-    // New 3 independent asset channel switches
+    // 2 independent asset channel switches (Front / Rear)
     private Switch switch_front_asset;
     private Switch switch_back_asset;
-    private Switch switch_common_asset;
 
     // Visual status & feedback views
     private TextView badge_module_status;
     private TextView chip_overview_front;
     private TextView chip_overview_back;
-    private TextView chip_overview_common;
     private TextView text_assets_counter;
 
     private View card_asset_front;
     private View card_asset_back;
-    private View card_asset_common;
 
     private TextView badge_front_state;
     private TextView badge_back_state;
-    private TextView badge_common_state;
 
     private TextView text_front_desc;
     private TextView text_back_desc;
-    private TextView text_common_desc;
 
     private TextView text_front_file;
     private TextView text_back_file;
-    private TextView text_common_file;
 
     private TextView text_status;
     private View banner_permission;
@@ -100,30 +93,24 @@ public class MainActivity extends Activity {
         badge_module_status = findViewById(R.id.badge_module_status);
         chip_overview_front = findViewById(R.id.chip_overview_front);
         chip_overview_back = findViewById(R.id.chip_overview_back);
-        chip_overview_common = findViewById(R.id.chip_overview_common);
         text_assets_counter = findViewById(R.id.text_assets_counter);
         banner_permission = findViewById(R.id.banner_permission);
 
-        // Bind asset cards & 3 independent switches
+        // Bind asset cards & 2 independent switches (Front / Rear)
         card_asset_front = findViewById(R.id.card_asset_front);
         card_asset_back = findViewById(R.id.card_asset_back);
-        card_asset_common = findViewById(R.id.card_asset_common);
 
         badge_front_state = findViewById(R.id.badge_front_state);
         badge_back_state = findViewById(R.id.badge_back_state);
-        badge_common_state = findViewById(R.id.badge_common_state);
 
         text_front_desc = findViewById(R.id.text_front_desc);
         text_back_desc = findViewById(R.id.text_back_desc);
-        text_common_desc = findViewById(R.id.text_common_desc);
 
         text_front_file = findViewById(R.id.text_front_file);
         text_back_file = findViewById(R.id.text_back_file);
-        text_common_file = findViewById(R.id.text_common_file);
 
         switch_front_asset = findViewById(R.id.switch_front_asset);
         switch_back_asset = findViewById(R.id.switch_back_asset);
-        switch_common_asset = findViewById(R.id.switch_common_asset);
 
         // Bind original 5 switches
         force_show_switch = findViewById(R.id.switch1);
@@ -157,7 +144,7 @@ public class MainActivity extends Activity {
             }
         });
 
-        // Media picker buttons (original behavior preserved)
+        // Media picker buttons (Front / Rear)
         findViewById(R.id.btn_pick_front).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -170,22 +157,14 @@ public class MainActivity extends Activity {
                 pickMedia(REQ_BACK);
             }
         });
-        findViewById(R.id.btn_pick_common).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                pickMedia(REQ_COMMON);
-            }
-        });
 
-        // Bind 3 independent asset switches (checked = enabled = disable_*.jpg absent)
+        // Bind 2 independent asset switches (checked = enabled = disable_*.jpg absent)
         bindInvertedFlagSwitch(switch_front_asset, HookMain.FLAG_DISABLE_FRONT, "前置素材");
         bindInvertedFlagSwitch(switch_back_asset, HookMain.FLAG_DISABLE_BACK, "后置素材");
-        bindInvertedFlagSwitch(switch_common_asset, HookMain.FLAG_DISABLE_COMMON, "通用素材");
 
         // Allow tapping asset header row to toggle its switch
         bindRowToggle(findViewById(R.id.row_front_header), switch_front_asset);
         bindRowToggle(findViewById(R.id.row_back_header), switch_back_asset);
-        bindRowToggle(findViewById(R.id.row_common_header), switch_common_asset);
 
         // Bind original 5 module switches (checked = flag file present)
         bindDirectFlagSwitch(disable_switch, HookMain.FLAG_DISABLE_ALL);
@@ -406,16 +385,12 @@ public class MainActivity extends Activity {
         String root = camera1Root();
         String frontInfo = describeSource(new File(root + "front/"));
         String backInfo = describeSource(new File(root + "back/"));
-        String commonInfo = describeSource(new File(root));
 
         if (text_front_file != null) {
             text_front_file.setText(frontInfo);
         }
         if (text_back_file != null) {
             text_back_file.setText(backInfo);
-        }
-        if (text_common_file != null) {
-            text_common_file.setText(commonInfo);
         }
     }
 
@@ -500,7 +475,6 @@ public class MainActivity extends Activity {
 
         boolean frontEnabled = !new File(root + HookMain.FLAG_DISABLE_FRONT).exists();
         boolean backEnabled = !new File(root + HookMain.FLAG_DISABLE_BACK).exists();
-        boolean commonEnabled = !new File(root + HookMain.FLAG_DISABLE_COMMON).exists();
 
         isSyncingUi = true;
         try {
@@ -512,15 +486,14 @@ public class MainActivity extends Activity {
 
             switch_front_asset.setChecked(frontEnabled);
             switch_back_asset.setChecked(backEnabled);
-            switch_common_asset.setChecked(commonEnabled);
         } finally {
             isSyncingUi = false;
         }
 
-        updateVisualStates(moduleDisabled, frontEnabled, backEnabled, commonEnabled);
+        updateVisualStates(moduleDisabled, frontEnabled, backEnabled);
     }
 
-    private void updateVisualStates(boolean moduleDisabled, boolean frontEnabled, boolean backEnabled, boolean commonEnabled) {
+    private void updateVisualStates(boolean moduleDisabled, boolean frontEnabled, boolean backEnabled) {
         // Hero module status pill
         if (badge_module_status != null) {
             if (moduleDisabled) {
@@ -535,23 +508,20 @@ public class MainActivity extends Activity {
         }
 
         // Active channel counter
-        int activeCount = (frontEnabled ? 1 : 0) + (backEnabled ? 1 : 0) + (commonEnabled ? 1 : 0);
+        int activeCount = (frontEnabled ? 1 : 0) + (backEnabled ? 1 : 0);
         if (text_assets_counter != null) {
-            text_assets_counter.setText("已开启 " + activeCount + "/3");
+            text_assets_counter.setText("已开启 " + activeCount + "/2");
         }
 
         // Overview chips in Hero card
         updateOverviewChip(chip_overview_front, "前置", frontEnabled, moduleDisabled);
         updateOverviewChip(chip_overview_back, "后置", backEnabled, moduleDisabled);
-        updateOverviewChip(chip_overview_common, "通用", commonEnabled, moduleDisabled);
 
         // Asset cards styling & copy
         updateAssetCardStyle(card_asset_front, badge_front_state, text_front_desc, frontEnabled,
                 R.string.asset_front_desc_on, R.string.asset_front_desc_off);
         updateAssetCardStyle(card_asset_back, badge_back_state, text_back_desc, backEnabled,
                 R.string.asset_back_desc_on, R.string.asset_back_desc_off);
-        updateAssetCardStyle(card_asset_common, badge_common_state, text_common_desc, commonEnabled,
-                R.string.asset_common_desc_on, R.string.asset_common_desc_off);
     }
 
     private void updateOverviewChip(TextView chip, String name, boolean enabled, boolean moduleDisabled) {

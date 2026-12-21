@@ -131,10 +131,6 @@ public class HookMain implements IXposedHookLoadPackage {
         return !new File(configDir() + FLAG_DISABLE_BACK).exists();
     }
 
-    public static boolean isCommonAssetsEnabled() {
-        return !new File(configDir() + FLAG_DISABLE_COMMON).exists();
-    }
-
     public static boolean isToastEnabled() {
         return !new File(configDir() + FLAG_NO_TOAST).exists();
     }
@@ -195,7 +191,7 @@ public class HookMain implements IXposedHookLoadPackage {
 
     /**
      * Resolves the active asset directory for the given camera facing according to the
-     * three independent asset switches (Front, Rear, Universal) and global disable switch.
+     * two independent asset switches (Front, Rear) and global disable switch.
      * Returns null when the camera direction should NOT be intercepted.
      */
     public static String resolveVideoDir(int facing) {
@@ -223,12 +219,8 @@ public class HookMain implements IXposedHookLoadPackage {
             current_camera_blocked_by_switch = false;
             return pickSourceDirForFacing("back/", publicBase, privateBase, hasSeparatePrivate, forcePrivate);
         } else {
-            if (!isCommonAssetsEnabled()) {
-                current_camera_blocked_by_switch = true;
-                return null;
-            }
-            current_camera_blocked_by_switch = false;
-            return pickUniversalDir(publicBase, privateBase, hasSeparatePrivate, forcePrivate);
+            current_camera_blocked_by_switch = true;
+            return null;
         }
     }
 
@@ -241,26 +233,6 @@ public class HookMain implements IXposedHookLoadPackage {
         }
         if (secondaryBase != null && hasSourceIn(secondaryBase + subDir)) {
             return secondaryBase + subDir;
-        }
-        if (isCommonAssetsEnabled()) {
-            if (hasSourceIn(primaryBase)) {
-                return primaryBase;
-            }
-            if (secondaryBase != null && hasSourceIn(secondaryBase)) {
-                return secondaryBase;
-            }
-        }
-        return null;
-    }
-
-    private static String pickUniversalDir(String publicBase, String privateBase, boolean hasSeparatePrivate, boolean forcePrivate) {
-        String primaryBase = (forcePrivate && hasSeparatePrivate) ? privateBase : publicBase;
-        String secondaryBase = (forcePrivate && hasSeparatePrivate) ? publicBase : (hasSeparatePrivate ? privateBase : null);
-        if (hasSourceIn(primaryBase)) {
-            return primaryBase;
-        }
-        if (secondaryBase != null && hasSourceIn(secondaryBase)) {
-            return secondaryBase;
         }
         return null;
     }
@@ -315,7 +287,7 @@ public class HookMain implements IXposedHookLoadPackage {
             }
             return false;
         }
-        if (facing == FACING_UNKNOWN && !isCommonAssetsEnabled()) {
+        if (facing == FACING_UNKNOWN) {
             if (current_camera_active) {
                 current_camera_active = false;
                 current_camera_blocked_by_switch = true;
@@ -324,20 +296,6 @@ public class HookMain implements IXposedHookLoadPackage {
             return false;
         }
         if (!current_camera_active) {
-            if (!current_camera_blocked_by_switch && facing == FACING_UNKNOWN) {
-                String fallback = resolveVideoDir(FACING_UNKNOWN);
-                if (fallback != null) {
-                    video_path = fallback;
-                    current_camera_active = true;
-                    return true;
-                }
-            }
-            return false;
-        }
-        if (isUsingUniversalPath(video_path) && !isCommonAssetsEnabled()) {
-            current_camera_active = false;
-            current_camera_blocked_by_switch = true;
-            releaseAllResources();
             return false;
         }
         return hasSource();
