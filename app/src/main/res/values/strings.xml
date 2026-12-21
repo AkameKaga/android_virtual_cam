@@ -1,17 +1,53 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">VCAM</string>
-    <string name="click_to_go_to_repo">click to go to repository</string>
-    <string name="description">Please go to online repository to check for latest update, latest usgae and report bugs</string>
+    <!-- Original VCAM strings (preserved) -->
     <string name="Warning">DO NOT USE FOR ANY ILLEGAL PURPOSE !!YOU NEED TO TAKE ALL RESPONSIBILITY AND CONSEQUENCE!!</string>
+    <string name="app_name">VCAM</string>
+    <string name="click_to_go_to_repo">GitHub Repository</string>
+    <string name="description">Please go to online repository to check for latest update, latest usage and report bugs</string>
+    <string name="gitee">Gitee Mirror (CN)</string>
+    <string name="negative">Refuse</string>
+    <string name="permission_description">The permission to access local storage is used to set up configuration files. If refused you need to set up file manually.</string>
+    <string name="permission_lack_warn">Missing permissions</string>
+    <string name="positive">Sure</string>
     <string name="switch1">Force to show permission lack warning</string>
-    <string name="switch2">Disable the module temporarily (On is disable)</string>
+    <string name="switch2">Disable the module temporarily</string>
     <string name="switch3">Play sounds of videos</string>
     <string name="switch4">Force every app use private directory</string>
-    <string name="gitee" translatable="false">Gitee平台（中国大陆更快）</string>
     <string name="switch5">Disable toast message</string>
-    <string name="permission_lack_warn">Missing permissions</string>
-    <string name="permission_description">The permission to access local storage is used to set up configuration files. If refused you need to set up file manually.</string>
-    <string name="positive">Sure</string>
-    <string name="negative">Refuse</string>
+
+    <!-- Modern UI & Asset Channel Controls -->
+    <string name="app_subtitle">Virtual Camera Controller</string>
+    <string name="app_version_badge">v4.6 Plus</string>
+    <string name="status_running">Active</string>
+    <string name="status_paused">Paused</string>
+    <string name="status_enabled">ON</string>
+    <string name="status_disabled">OFF</string>
+    <string name="permission_banner_title">Storage permission required</string>
+    <string name="permission_banner_btn">Grant</string>
+
+    <string name="section_assets_title">Asset Channels</string>
+    <string name="section_assets_hint">Independent toggles per channel · changes take effect immediately</string>
+    <string name="asset_front_title">Front Camera Assets</string>
+    <string name="asset_front_desc_on">Allow loading virtual assets for the front camera (Camera1/front/).</string>
+    <string name="asset_front_desc_off">Disabled: front camera stays native and loads no virtual assets.</string>
+
+    <string name="asset_back_title">Rear Camera Assets</string>
+    <string name="asset_back_desc_on">Allow loading virtual assets for the rear camera (Camera1/back/).</string>
+    <string name="asset_back_desc_off">Disabled: rear camera is bypassed and not initialized or occupied by VCAM.</string>
+
+    <string name="asset_common_title">Universal Assets</string>
+    <string name="asset_common_desc_on">Shared fallback asset for enabled cameras without a dedicated file, or unknown facing.</string>
+    <string name="asset_common_desc_off">Disabled: universal assets in Camera1/ will not be loaded.</string>
+
+    <string name="btn_pick_asset">Select Media</string>
+
+    <string name="section_settings_title">Module Settings</string>
+    <string name="switch2_sub">Temporarily pause all virtual camera hooks without losing channel states</string>
+    <string name="switch3_sub">Output audio track when playing video assets (muted when off)</string>
+    <string name="switch5_sub">Hide in-app toast notifications triggered during camera hooks</string>
+    <string name="switch4_sub">Force every target app to use its own private Camera1 directory</string>
+    <string name="switch1_sub">Always display permission warning when a target app redirects directory</string>
+
+    <string name="section_project_title">Project &amp; Updates</string>
 </resources>

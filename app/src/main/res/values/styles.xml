@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.VCAM" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@color/vcam_bg</item>
+        <item name="android:statusBarColor">@color/vcam_bg</item>
+        <item name="android:navigationBarColor">@color/vcam_bg</item>
+        <item name="android:colorPrimary">@color/vcam_primary</item>
+        <item name="android:colorAccent">@color/vcam_primary</item>
+    </style>
+</resources>

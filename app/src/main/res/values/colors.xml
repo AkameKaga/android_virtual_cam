@@ -1,10 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Legacy colors kept for compatibility -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
     <color name="purple_200">#FFBB86FC</color>
     <color name="purple_500">#FF6200EE</color>
     <color name="purple_700">#FF3700B3</color>
     <color name="teal_200">#FF03DAC5</color>
     <color name="teal_700">#FF018786</color>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+
+    <!-- Modern VCAM Design System -->
+    <color name="vcam_bg">#FFF3F6FB</color>
+    <color name="vcam_surface">#FFFFFFFF</color>
+    <color name="vcam_surface_muted">#FFFAFBFE</color>
+    <color name="vcam_surface_inset">#FFF5F8FD</color>
+    <color name="vcam_border">#FFE4EBF5</color>
+    <color name="vcam_border_active">#FFBFDBFE</color>
+    <color name="vcam_divider">#FFEEF2F8</color>
+
+    <color name="vcam_primary">#FF2563EB</color>
+    <color name="vcam_primary_dark">#FF1D4ED8</color>
+    <color name="vcam_primary_soft">#FFEFF6FF</color>
+
+    <color name="vcam_emerald">#FF059669</color>
+    <color name="vcam_emerald_dot">#FF10B981</color>
+    <color name="vcam_emerald_soft">#FFECFDF5</color>
+
+    <color name="vcam_violet">#FF6D28D9</color>
+    <color name="vcam_violet_soft">#FFF5F3FF</color>
+
+    <color name="vcam_amber">#FFD97706</color>
+    <color name="vcam_amber_text">#FF92400E</color>
+    <color name="vcam_amber_soft">#FFFFFBEB</color>
+    <color name="vcam_amber_border">#FFFDE68A</color>
+
+    <color name="vcam_slate">#FF64748B</color>
+    <color name="vcam_slate_soft">#FFF1F5F9</color>
+    <color name="vcam_switch_off">#FFCBD5E1</color>
+
+    <color name="vcam_text_primary">#FF0F172A</color>
+    <color name="vcam_text_secondary">#FF475569</color>
+    <color name="vcam_text_tertiary">#FF94A3B8</color>
 </resources>
